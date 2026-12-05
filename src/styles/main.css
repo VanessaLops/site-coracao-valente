@@ -1,0 +1,333 @@
+/* ===========================
+   BASE E VARIÁVEIS
+   Cores tiradas do escudo da Coração Valente
+   =========================== */
+
+:root {
+  --green-950: #03140c;
+  --green-900: #062b1b;
+  --green-850: #073522;
+  --green-800: #09482d; /* verde do escudo */
+  --green-700: #0d5c3a;
+  --green-600: #137a4c;
+  --green-500: #1f9a5f;
+  --green-400: #3dbd7d;
+  --green-300: #7fdcab;
+  --green-100: #dff3e7;
+  --green-50: #f1f8f3;
+
+  --gold: #f4c542;
+  --gold-dark: #b8901f;
+
+  --ink: #0b1f15;
+  --ink-soft: #3d5a4a;
+  --white: #ffffff;
+  --cream: #f5f8f4;
+
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+
+  --shadow-soft: 0 10px 30px rgba(3, 20, 12, 0.12);
+  --shadow-deep: 0 30px 60px -20px rgba(3, 20, 12, 0.55);
+
+  --container: 1200px;
+  --nav-h: 76px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 8px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--green-950);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.grid {
+  display: grid;
+  gap: 28px;
+}
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ===========================
+   TEXTO 3D
+   =========================== */
+
+.title-3d {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--green-800);
+  text-shadow:
+    0 1px 0 #08402a,
+    0 2px 0 #073824,
+    0 3px 0 #06301f,
+    0 4px 0 #05291a,
+    0 5px 0 #042215,
+    0 6px 1px rgba(0, 0, 0, 0.12),
+    0 8px 12px rgba(3, 20, 12, 0.25),
+    0 16px 24px rgba(3, 20, 12, 0.15);
+}
+
+.title-3d--light {
+  color: var(--white);
+  text-shadow:
+    0 1px 0 #d4e4da,
+    0 2px 0 #b6cdbf,
+    0 3px 0 #98b6a4,
+    0 4px 0 #7a9f89,
+    0 5px 0 #5c886f,
+    0 6px 0 #3f7156,
+    0 7px 1px rgba(0, 0, 0, 0.2),
+    0 10px 14px rgba(0, 0, 0, 0.35),
+    0 20px 30px rgba(0, 0, 0, 0.3);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green-600);
+  margin-bottom: 10px;
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.eyebrow--light {
+  color: var(--green-300);
+}
+
+/* ===========================
+   BOTÕES 3D
+   =========================== */
+
+.btn {
+  --edge: var(--green-900);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.15s var(--ease),
+    box-shadow 0.15s var(--ease),
+    background-color 0.2s;
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s var(--ease);
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-3d {
+  color: var(--white);
+  background: linear-gradient(180deg, var(--green-400), var(--green-500) 55%, var(--green-600));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 0 var(--edge),
+    0 12px 22px rgba(3, 20, 12, 0.45);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn-3d--light {
+  --edge: #8fb3a0;
+  color: var(--green-800);
+  background: linear-gradient(180deg, #ffffff, #eef5f0);
+  text-shadow: none;
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 0 var(--edge),
+    0 16px 26px rgba(3, 20, 12, 0.45);
+}
+
+.btn-3d:active {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 0 var(--edge),
+    0 4px 10px rgba(3, 20, 12, 0.45);
+}
+
+.btn-3d:disabled {
+  cursor: wait;
+  opacity: 0.8;
+  transform: translateY(3px);
+}
+
+.btn-glass {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  border-radius: 12px;
+}
+.btn-lg {
+  padding: 17px 30px;
+  font-size: 1.05rem;
+}
+.btn-block {
+  width: 100%;
+}
+
+.btn-round {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--green-800);
+  background: linear-gradient(180deg, #fff, #e8f1eb);
+  box-shadow:
+    0 5px 0 #a9c5b5,
+    0 10px 18px rgba(3, 20, 12, 0.2);
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.btn-round:hover {
+  transform: translateY(-2px);
+}
+.btn-round:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #a9c5b5,
+    0 3px 8px rgba(3, 20, 12, 0.2);
+}
+
+/* ===========================
+   SURGIR AO ROLAR
+   =========================== */
+
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  translate: 0 36px;
+  transition:
+    opacity 0.8s var(--ease) var(--delay, 0ms),
+    translate 0.8s var(--ease) var(--delay, 0ms);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
