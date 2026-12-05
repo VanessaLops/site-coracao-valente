@@ -1,5 +1,6 @@
 import logo from '../assets/images/logo-coracao-valente.png';
 import { projectConfig } from '../config/project';
+import { icons } from './icons';
 
 export function createNavbar() {
   const links = projectConfig.navigation
@@ -17,14 +18,22 @@ export function createNavbar() {
           </span>
         </a>
 
-        <button class="navbar__toggle" id="navbar-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navbar-nav">
-          <span></span><span></span><span></span>
-        </button>
-
         <nav class="navbar__menu" id="navbar-nav" aria-label="Principal">
           <ul class="navbar__links">${links}</ul>
           <a href="#contato" class="btn btn-3d btn-3d--light btn-sm">Inscreva-se</a>
         </nav>
+
+        <div class="navbar__actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro" title="Ativar tema escuro">
+            <span class="theme-toggle__coin" aria-hidden="true">
+              <span class="theme-toggle__face theme-toggle__face--sun">${icons.sun}</span>
+              <span class="theme-toggle__face theme-toggle__face--moon">${icons.moon}</span>
+            </span>
+          </button>
+          <button class="navbar__toggle" id="navbar-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navbar-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
     </header>
   `;

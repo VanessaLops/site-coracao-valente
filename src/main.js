@@ -9,9 +9,11 @@ import { initializeScrollEffects, animateCounters } from './utils/scroll-effects
 import { initTilt } from './utils/tilt';
 import { initFlipCards } from './utils/flip-cards';
 import { initCoverflow } from './utils/carousel';
+import { initializeTheme } from './utils/theme';
 
 function start() {
   renderApp();
+  initializeTheme();
   initializeNavigation();
   initializeScrollEffects();
   animateCounters();
