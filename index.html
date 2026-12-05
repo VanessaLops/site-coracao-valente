@@ -9,6 +9,16 @@
     <meta name="keywords" content="futebol, escolinha, esportes, treinamento, crianças, adolescentes" />
     <meta name="theme-color" content="#09482d" />
     <title>Coração Valente - Escolinha de Futebol</title>
+    <script>
+      // Aplica o tema salvo (ou o do sistema) antes de desenhar a página, para não piscar
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />

@@ -37,6 +37,97 @@
   --container: 1200px;
   --nav-h: 76px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---- Tokens do tema (claro) ---- */
+  color-scheme: light;
+  --surface: var(--cream);
+  --surface-glow: #ffffff;
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --heading: var(--green-800);
+  --eyebrow: var(--green-600);
+  --card-1: #ffffff;
+  --card-2: #f1f7f3;
+  --card-border: rgba(9, 72, 45, 0.08);
+  --card-highlight: #ffffff;
+  --card-edge: #d2e3d8;
+  --card-edge-hover: #c3dacb;
+  --card-shadow: rgba(9, 72, 45, 0.32);
+  --quote-mark: var(--green-100);
+  --dot: #c3d9cb;
+  --dot-active: var(--green-600);
+  --round-1: #ffffff;
+  --round-2: #e8f1eb;
+  --round-color: var(--green-800);
+  --round-edge: #a9c5b5;
+  --form-edge: #a9c7b6;
+  --field-bg: var(--green-50);
+  --field-bg-focus: #ffffff;
+  --field-border: #d8e6dd;
+  --placeholder: #8aa596;
+  --success: var(--green-600);
+  --error: #c23a3a;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2309482d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* relevo branco dos títulos (usado nas seções escuras e no tema escuro) */
+  --extrude-light:
+    0 1px 0 #d4e4da,
+    0 2px 0 #b6cdbf,
+    0 3px 0 #98b6a4,
+    0 4px 0 #7a9f89,
+    0 5px 0 #5c886f,
+    0 6px 0 #3f7156,
+    0 7px 1px rgba(0, 0, 0, 0.2),
+    0 10px 14px rgba(0, 0, 0, 0.35),
+    0 20px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Tema escuro ---- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #061910;
+  --surface-glow: rgba(31, 154, 95, 0.18);
+  --text: #e2f1e8;
+  --text-soft: #a3c2b0;
+  --heading: #ffffff;
+  --eyebrow: var(--green-300);
+  --card-1: #143222;
+  --card-2: #0b2016;
+  --card-border: rgba(127, 220, 171, 0.12);
+  --card-highlight: rgba(255, 255, 255, 0.08);
+  --card-edge: #020c07;
+  --card-edge-hover: #000000;
+  --card-shadow: rgba(0, 0, 0, 0.65);
+  --quote-mark: rgba(61, 189, 125, 0.14);
+  --dot: rgba(255, 255, 255, 0.18);
+  --dot-active: var(--green-400);
+  --round-1: #1f4633;
+  --round-2: #12291e;
+  --round-color: #ffffff;
+  --round-edge: #020c07;
+  --form-edge: #020c07;
+  --field-bg: #0a1c13;
+  --field-bg-focus: #0d2419;
+  --field-border: #24473a;
+  --placeholder: #6f8f7e;
+  --success: var(--green-300);
+  --error: #ff8f8f;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237fdcab' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Transição suave só no momento da troca de tema */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease !important;
+}
+.theme-transition .theme-toggle__coin {
+  transition: transform 0.7s var(--ease) !important;
 }
 
 *,
@@ -57,7 +148,7 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
-  color: var(--ink);
+  color: var(--text);
   background: var(--green-950);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -144,18 +235,10 @@ ul {
     0 16px 24px rgba(3, 20, 12, 0.15);
 }
 
-.title-3d--light {
+.title-3d--light,
+[data-theme='dark'] .title-3d {
   color: var(--white);
-  text-shadow:
-    0 1px 0 #d4e4da,
-    0 2px 0 #b6cdbf,
-    0 3px 0 #98b6a4,
-    0 4px 0 #7a9f89,
-    0 5px 0 #5c886f,
-    0 6px 0 #3f7156,
-    0 7px 1px rgba(0, 0, 0, 0.2),
-    0 10px 14px rgba(0, 0, 0, 0.35),
-    0 20px 30px rgba(0, 0, 0, 0.3);
+  text-shadow: var(--extrude-light);
 }
 
 .eyebrow {
@@ -166,7 +249,7 @@ ul {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--green-600);
+  color: var(--eyebrow);
   margin-bottom: 10px;
 }
 .eyebrow::before {
@@ -286,10 +369,10 @@ ul {
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  color: var(--green-800);
-  background: linear-gradient(180deg, #fff, #e8f1eb);
+  color: var(--round-color);
+  background: linear-gradient(180deg, var(--round-1), var(--round-2));
   box-shadow:
-    0 5px 0 #a9c5b5,
+    0 5px 0 var(--round-edge),
     0 10px 18px rgba(3, 20, 12, 0.2);
   transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
@@ -299,7 +382,7 @@ ul {
 .btn-round:active {
   transform: translateY(4px);
   box-shadow:
-    0 1px 0 #a9c5b5,
+    0 1px 0 var(--round-edge),
     0 3px 8px rgba(3, 20, 12, 0.2);
 }
 

@@ -403,7 +403,8 @@ function startScene(THREE, stage, hero, img) {
   };
 
   /* ---- Interação ---- */
-  const clock = new THREE.Clock();
+  const t0 = performance.now();
+  const clock = { getElapsedTime: () => (performance.now() - t0) / 1000 };
   const raycaster = new THREE.Raycaster();
   const pointer = { x: 0, y: 0 }; // posição no topo inteiro (inclinação do escudo)
   const stagePointer = new THREE.Vector2(); // posição no palco (clique / hover na bola)
@@ -682,15 +683,6 @@ function startScene(THREE, stage, hero, img) {
     visible = !document.hidden;
     if (visible && !reduceMotion) wake();
   });
-
-  // Só no modo de desenvolvimento: posição da bola na tela, para testes automáticos
-  if (import.meta.env.DEV) {
-    stage.__ballScreen = () => {
-      const v = ballRig.position.clone().project(camera);
-      const r = renderer.domElement.getBoundingClientRect();
-      return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
-    };
-  }
 
   renderFrame(0);
   if (!reduceMotion) loop();
