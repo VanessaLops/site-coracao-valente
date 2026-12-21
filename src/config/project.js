@@ -13,9 +13,11 @@ export const projectConfig = {
     name: 'Escolinha de Futebol Coração Valente',
     shortName: 'Coração Valente',
     tagline: 'Associação Desportiva',
-    phone: '(11) 98765-4321', // mesmo número do link do WhatsApp abaixo
-    address: 'Avenida Principal, 1000',
-    district: 'Bairro Central - São Paulo, SP',
+    phone: '(71) 99322-2791', // mesmo número do link do WhatsApp abaixo
+    email: 'nandotudodeucerto@gmail.com',
+    address: 'Rua Baixa de Santo Antônio, 213',
+    reference: 'Perto da casa de materiais de construção',
+    district: 'São Gonçalo - Salvador, BA - CEP 41185-270',
     foundedYear: 1999, // ano que aparece no escudo
     students: 500,
     championships: 50,
@@ -26,7 +28,7 @@ export const projectConfig = {
   socialMedia: {
     facebook: 'https://facebook.com/coracaovalente',
     instagram: 'https://instagram.com/coracaovalente',
-    whatsapp: 'https://wa.me/5511987654321', // o formulário "Agende sua avaliação" envia para este número
+    whatsapp: 'https://wa.me/5571993222791', // o formulário "Agende sua avaliação" envia para este número
     youtube: 'https://youtube.com/@coracaovalente',
   },
 
@@ -37,7 +39,7 @@ export const projectConfig = {
       name: 'Mirim',
       ages: '6–8',
       ageRange: '6 a 8 anos',
-      price: 150,
+      price: 50,
       level: 'Iniciante',
       description:
         'Iniciação ao futebol com foco na coordenação motora e diversão. Aprendizado dos fundamentos básicos.',
@@ -48,7 +50,7 @@ export const projectConfig = {
       name: 'Infantil',
       ages: '9–11',
       ageRange: '9 a 11 anos',
-      price: 180,
+      price: 50,
       level: 'Intermediário',
       description:
         'Desenvolvimento técnico e tático. Introdução a conceitos de posicionamento e jogo em equipe.',
@@ -59,7 +61,7 @@ export const projectConfig = {
       name: 'Juvenil',
       ages: '12–17',
       ageRange: '12 a 17 anos',
-      price: 220,
+      price: 50,
       level: 'Avançado',
       description:
         'Treinamento intensivo com foco em competições. Preparação para seleções e oportunidades profissionais.',
@@ -67,11 +69,12 @@ export const projectConfig = {
     },
   ],
 
-  // Horários
-  schedule: {
-    weekday: { start: '15h', end: '20h', days: 'Segunda a Sexta' },
-    weekend: { start: '08h', end: '17h', days: 'Sábado e Domingo' },
-  },
+  // Horários dos treinos (um item por dia)
+  schedule: [
+    { day: 'Segunda-feira', time: '16h30' },
+    { day: 'Quinta-feira', time: '17h30' },
+    { day: 'Sábado', time: '15h30' },
+  ],
 
   // Depoimentos
   testimonials: [

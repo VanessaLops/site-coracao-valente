@@ -1317,6 +1317,10 @@ a.info-tile:hover h3 {
 .info-tile p {
   font-size: 0.95rem;
   color: #d3e8db;
+  overflow-wrap: anywhere;
+}
+.footer__email {
+  overflow-wrap: anywhere;
 }
 .info-tile strong {
   color: var(--white);

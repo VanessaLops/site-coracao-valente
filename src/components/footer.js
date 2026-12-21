@@ -42,8 +42,7 @@ export function createFooter({ page = 'home' } = {}) {
           <div>
             <h3>Horários</h3>
             <ul>
-              <li>${schedule.weekday.days}<br /><strong>${schedule.weekday.start} às ${schedule.weekday.end}</strong></li>
-              <li>${schedule.weekend.days}<br /><strong>${schedule.weekend.start} às ${schedule.weekend.end}</strong></li>
+              ${schedule.map((s) => `<li>${s.day}<br /><strong>${s.time}</strong></li>`).join('')}
             </ul>
           </div>
 
@@ -51,7 +50,8 @@ export function createFooter({ page = 'home' } = {}) {
             <h3>Contato</h3>
             <ul>
               <li><a href="${socialMedia.whatsapp}" target="_blank" rel="noopener">WhatsApp: ${company.phone}</a></li>
-              <li>${company.address}<br />${company.district}</li>
+              <li><a href="mailto:${company.email}" class="footer__email">${company.email}</a></li>
+              <li>${company.address}<br />${company.reference}<br />${company.district}</li>
             </ul>
           </div>
         </div>

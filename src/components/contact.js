@@ -11,14 +11,21 @@ export function createContactSection() {
       lines: [`<strong>${company.phone}</strong>`, 'Atendimento e agendamentos pelo WhatsApp'],
       href: socialMedia.whatsapp,
     },
-    { icon: icons.pin, title: 'Localização', lines: [`<strong>${company.address}</strong>`, company.district] },
+    {
+      icon: icons.mail,
+      title: 'E-mail',
+      lines: [`<strong>${company.email}</strong>`],
+      href: `mailto:${company.email}`,
+    },
+    {
+      icon: icons.pin,
+      title: 'Localização',
+      lines: [`<strong>${company.address}</strong>`, company.reference, company.district],
+    },
     {
       icon: icons.clock,
       title: 'Horários',
-      lines: [
-        `<strong>${schedule.weekday.days}:</strong> ${schedule.weekday.start} às ${schedule.weekday.end}`,
-        `<strong>${schedule.weekend.days}:</strong> ${schedule.weekend.start} às ${schedule.weekend.end}`,
-      ],
+      lines: schedule.map((s) => `<strong>${s.day}:</strong> ${s.time}`),
     },
   ];
 

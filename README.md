@@ -189,8 +189,8 @@ npm run build
 ## 🤝 Suporte
 
 Para dúvidas ou sugestões sobre o site:
-- 📧 info@coracaovalente.com.br
-- 📞 (11) 98765-4321
+- 📧 nandotudodeucerto@gmail.com
+- 📞 (71) 99322-2791
 
 ## 📄 Licença
 

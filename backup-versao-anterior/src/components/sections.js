@@ -113,7 +113,7 @@ export function createServices() {
             <p class="card-text">Iniciação ao futebol com foco na coordenação motora e diversão. Aprendizado dos fundamentos básicos.</p>
             <div class="card-footer">
               <span class="badge badge-primary">Iniciante</span>
-              <strong style="color: #dc2626;">R$ 150/mês</strong>
+              <strong style="color: #dc2626;">R$ 50/mês</strong>
             </div>
           </div>
 
@@ -123,7 +123,7 @@ export function createServices() {
             <p class="card-text">Desenvolvimento técnico e tático. Introdução a conceitos de posicionamento e jogabilidade em equipe.</p>
             <div class="card-footer">
               <span class="badge badge-success">Intermediário</span>
-              <strong style="color: #10b981;">R$ 180/mês</strong>
+              <strong style="color: #10b981;">R$ 50/mês</strong>
             </div>
           </div>
 
@@ -133,7 +133,7 @@ export function createServices() {
             <p class="card-text">Treinamento intensivo com foco em competições. Preparação para seleções e oportunidades profissionais.</p>
             <div class="card-footer">
               <span class="badge badge-warning">Avançado</span>
-              <strong style="color: #f59e0b;">R$ 220/mês</strong>
+              <strong style="color: #f59e0b;">R$ 50/mês</strong>
             </div>
           </div>
         </div>
