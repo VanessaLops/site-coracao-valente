@@ -14,7 +14,7 @@ export function createContactSection() {
     {
       icon: icons.mail,
       title: 'E-mail',
-      lines: [`<strong>${company.email}</strong>`],
+      lines: [`<strong>${company.email.replace('@', '@<wbr>')}</strong>`], // no celular quebra depois do @, nunca no meio
       href: `mailto:${company.email}`,
     },
     {

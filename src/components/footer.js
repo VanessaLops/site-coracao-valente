@@ -50,7 +50,7 @@ export function createFooter({ page = 'home' } = {}) {
             <h3>Contato</h3>
             <ul>
               <li><a href="${socialMedia.whatsapp}" target="_blank" rel="noopener">WhatsApp: ${company.phone}</a></li>
-              <li><a href="mailto:${company.email}" class="footer__email">${company.email}</a></li>
+              <li><a href="mailto:${company.email}" class="footer__email">${company.email.replace('@', '@<wbr>')}</a></li>
               <li>${company.address}<br />${company.reference}<br />${company.district}</li>
             </ul>
           </div>

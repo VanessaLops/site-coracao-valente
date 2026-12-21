@@ -169,6 +169,16 @@
   .hero__stage {
     height: 340px;
   }
+  /* a dica ocupa a largura toda e quebra linha em vez de vazar pelas bordas */
+  .hero__hint {
+    left: 0;
+    right: 0;
+    translate: none;
+    justify-content: center;
+    padding: 0 12px;
+    text-align: center;
+    white-space: normal;
+  }
   .form {
     padding: 28px 22px;
   }

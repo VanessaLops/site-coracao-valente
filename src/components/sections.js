@@ -65,7 +65,10 @@ export function createHero() {
             </div>
             <span class="badge3d__shadow" aria-hidden="true"></span>
           </div>
-          <p class="hero__hint" aria-hidden="true">⚽ Clique na bola para chutar · toque no escudo para girar</p>
+          <p class="hero__hint" aria-hidden="true">
+            <span class="hero__hint--mouse">⚽ Clique na bola para chutar · clique no escudo para girar</span>
+            <span class="hero__hint--touch">⚽ Toque na bola para chutar · toque no escudo para girar</span>
+          </p>
         </div>
       </div>
 

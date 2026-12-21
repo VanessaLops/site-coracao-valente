@@ -584,6 +584,18 @@
   width: 16px;
   height: 16px;
 }
+/* "Clique" para mouse, "Toque" para tela de toque */
+.hero__hint--touch {
+  display: none;
+}
+@media (hover: none) {
+  .hero__hint--mouse {
+    display: none;
+  }
+  .hero__hint--touch {
+    display: inline;
+  }
+}
 
 /* Escudo em CSS 3D (enquanto a cena carrega / sem WebGL) */
 .badge3d {
