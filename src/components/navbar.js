@@ -2,15 +2,24 @@ import logo from '../assets/images/logo-coracao-valente.png';
 import { projectConfig } from '../config/project';
 import { icons } from './icons';
 
-export function createNavbar() {
+const BASE = import.meta.env.BASE_URL;
+
+/* Na home os links são âncoras (#sobre); nas outras páginas voltam para a home (/#sobre) */
+export const linkFor = (href, page) => (page === 'home' ? href : `${BASE}${href}`);
+
+export function createNavbar({ page = 'home' } = {}) {
   const links = projectConfig.navigation
-    .map(({ label, href }) => `<li><a href="${href}" class="nav-link">${label}</a></li>`)
+    .map(({ label, href }) => {
+      const current = page === 'galeria' && href === '#galeria';
+      const target = current ? `${BASE}galeria.html` : linkFor(href, page);
+      return `<li><a href="${target}" class="nav-link ${current ? 'active' : ''}" ${current ? 'aria-current="page"' : ''}>${label}</a></li>`;
+    })
     .join('');
 
   return `
-    <header class="navbar" id="navbar">
+    <header class="navbar ${page === 'home' ? '' : 'scrolled'}" id="navbar">
       <div class="container navbar__inner">
-        <a href="#hero" class="brand" aria-label="Coração Valente - início">
+        <a href="${linkFor('#hero', page)}" class="brand" aria-label="Coração Valente - início">
           <img src="${logo}" alt="" class="brand__logo" width="44" height="42" />
           <span class="brand__text">
             <small>Escolinha</small>
@@ -20,7 +29,7 @@ export function createNavbar() {
 
         <nav class="navbar__menu" id="navbar-nav" aria-label="Principal">
           <ul class="navbar__links">${links}</ul>
-          <a href="#contato" class="btn btn-3d btn-3d--light btn-sm">Inscreva-se</a>
+          <a href="${linkFor('#contato', page)}" class="btn btn-3d btn-3d--light btn-sm">Inscreva-se</a>
         </nav>
 
         <div class="navbar__actions">
@@ -61,8 +70,8 @@ export function initializeNavigation() {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Link ativo conforme a seção visível
-  const links = [...document.querySelectorAll('.nav-link')];
+  // Link ativo conforme a seção visível (só na home, onde os links são âncoras)
+  const links = [...document.querySelectorAll('.nav-link')].filter((l) => l.getAttribute('href').startsWith('#'));
   const sections = links
     .map((l) => document.querySelector(l.getAttribute('href')))
     .filter(Boolean);

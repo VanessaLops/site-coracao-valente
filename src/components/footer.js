@@ -1,10 +1,11 @@
 import logo from '../assets/images/logo-coracao-valente.png';
 import { projectConfig } from '../config/project';
 import { icons } from './icons';
+import { linkFor } from './navbar';
 
 const { company, socialMedia, navigation, schedule } = projectConfig;
 
-export function createFooter() {
+export function createFooter({ page = 'home' } = {}) {
   const socials = [
     { key: 'facebook', label: 'Facebook' },
     { key: 'instagram', label: 'Instagram' },
@@ -30,7 +31,12 @@ export function createFooter() {
 
           <div>
             <h3>Navegação</h3>
-            <ul>${navigation.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul>
+            <ul>${navigation
+              .map((n) => {
+                const href = n.href === '#galeria' && page !== 'home' ? `${import.meta.env.BASE_URL}galeria.html` : linkFor(n.href, page);
+                return `<li><a href="${href}">${n.label}</a></li>`;
+              })
+              .join('')}</ul>
           </div>
 
           <div>

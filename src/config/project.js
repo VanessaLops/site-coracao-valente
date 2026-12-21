@@ -105,6 +105,7 @@ export const projectConfig = {
   navigation: [
     { label: 'Início', href: '#hero' },
     { label: 'Sobre', href: '#sobre' },
+    { label: 'Galeria', href: '#galeria' },
     { label: 'Categorias', href: '#categorias' },
     { label: 'Depoimentos', href: '#depoimentos' },
     { label: 'Contato', href: '#contato' },
